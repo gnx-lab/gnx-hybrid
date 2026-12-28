@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GNX Hybrid · Release y aceptación</title>
 <style>
-body{max-width:62rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sans-serif;color:#202024;background:#fff}dt{margin-top:1rem}dd{margin:.25rem 0 0}strong[data-state]{padding:.15rem .4rem;border-radius:.25rem}.verified{background:#d9f4e3}.pending{background:#fff0bf}.blocked{background:#ffdbd9}.outside{background:#e7e7ef}
+body{max-width:62rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sans-serif;color:#202024;background:#fff}dt{margin-top:1rem}dd{margin:.25rem 0 0}strong[data-state]{padding:.15rem .4rem;border-radius:.25rem}.verified{background:#d9f4e3}.pending{background:#fff0bf}.outside{background:#e7e7ef}
 </style>
 </head>
 <body>
@@ -19,7 +19,7 @@ body{max-width:62rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sa
 <li>Registrar por separado la revisión, los artefactos y sus sumas, la compilación por plataforma y la publicación. Un binario local o un artefacto de CI no es un release público.</li>
 </ol>
 <h2>Estado</h2>
-<p><strong data-state="verified" class="verified">Verificado</strong> consta evidencia. <strong data-state="pending" class="pending">Pendiente</strong> falta implementación o evidencia. <strong data-state="blocked" class="blocked">Bloqueado</strong> falta un requisito externo. <strong data-state="outside" class="outside">Fuera de alcance</strong> pertenece a otra entrega.</p>
+<p><strong data-state="verified" class="verified">Verificado</strong> consta evidencia. <strong data-state="pending" class="pending">Pendiente</strong> falta implementación o evidencia. <strong data-state="outside" class="outside">Fuera de alcance</strong> pertenece a otra entrega.</p>
 <dl>
 <dt><strong data-state="verified" class="verified">Verificado en Linux</strong> Permiso de visor</dt>
 <dd>Las pruebas de este candidato pasaron 15 casos de acceso, concesiones y política. Dos daemons y dos destinos TCP comprobaron que el invitado no puede adjuntar B por nombre con solo A concedido, que retirar A cierra su socket y bloquea otro <code>attach</code>, y que B conserva su flujo sin añadir confianza administrativa.</dd>
@@ -34,10 +34,10 @@ body{max-width:62rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui,sa
 <li>macOS Apple Silicon: <code>99c80c45ceddbf1735deee03399ae0f5bcc09a9da6d5f3d0f37bdd81ec541c73</code></li>
 </ul>
 </dd>
-<dt><strong data-state="blocked" class="blocked">Bloqueado por runner macOS</strong> Primer release propio</dt>
-<dd>La <a href="https://github.com/gnx-lab/gnx-hybrid/actions/runs/52371250928">matriz de <code>v0.8.2-rc.1</code></a> no creó borrador. En el segundo intento Apple Silicon pasó; Intel no recibió runner en ninguno de los dos intentos. No se observó un error de compilación para Intel.</dd>
-<dd>La <a href="https://github.com/gnx-lab/gnx-hybrid/actions/runs/52379453046">matriz de <code>v0.8.2-rc.2</code></a> mantiene las cinco plataformas. Compila el destino Intel desde Apple Silicon y exige comprobar la arquitectura y ejecutar el binario x86-64 mediante Rosetta antes de empaquetarlo. Cada paquete debe ejecutar un módulo WASI. El borrador requiere todas las sumas y el esquema RPC. Usa el perfil aislado <code>.fungi-nightly</code>; no reemplaza el canal estable ni entrega Android.</dd>
-<dd>En <code>v0.8.2-rc.2</code>, Linux x86-64, Linux ARM64 y Windows x86-64 pasaron sus pruebas de ejecución y sus paquetes coinciden con la revisión <code>fd7c246b5fb9</code> y sus sumas SHA-256. GitHub canceló los dos trabajos macOS en ambos intentos: no asignó runner y no se ejecutó ningún paso. No se probó Rosetta ni se creó el borrador. No reintentar sin cambiar la capacidad disponible; una entrega sin macOS requiere una decisión explícita de alcance.</dd>
+<dt><strong data-state="verified" class="verified">Borrador verificado</strong> <code>v0.8.2-rc.2</code> · Linux y Windows</dt>
+<dd>El <a href="https://github.com/gnx-lab/gnx-hybrid/releases/tag/untagged-64f91168987ca9ae0545">borrador de GNX Lab (visible para mantenedores)</a> contiene Linux x86-64, Linux ARM64 y Windows x86-64, con sus tres sumas SHA-256 y el esquema RPC de la misma revisión. Los binarios de la <a href="https://github.com/gnx-lab/gnx-hybrid/actions/runs/52379453046">matriz de CI</a> pasaron la ejecución de WASI y corresponden a <code>fd7c246b5fb9</code>; las sumas de GitHub coinciden con las verificadas antes de subirlos. El borrador no es público, usa <code>.fungi-nightly</code> y no reemplaza el canal estable ni incluye Android.</dd>
+<dt><strong data-state="pending" class="pending">Pendiente</strong> macOS Intel y Apple Silicon</dt>
+<dd>GitHub no asignó runners macOS en ninguno de los dos intentos de <code>v0.8.2-rc.2</code>. No se ejecutaron pasos de compilación ni la prueba Intel con Rosetta. Se autorizó preparar este borrador sin macOS; la matriz automática completa conserva las cinco plataformas. El paquete Apple Silicon de <code>v0.8.2-rc.1</code> no sustituye al de esta revisión.</dd>
 <dt><strong data-state="outside" class="outside">Fuera de alcance</strong> Aceptación B3 instalada</dt>
 <dd>El instalador, la WSL, los Quadlets, el visor completo y la política de salida de red pertenecen a la aceptación de sus componentes y del producto integrado.</dd>
 </dl>
