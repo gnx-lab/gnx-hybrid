@@ -503,8 +503,21 @@ mod tests {
         .await?;
         client.wait_connected(peer, Duration::from_secs(5)).await?;
         assert!(attach(B).await.is_err());
-        let a = attach(A).await?;
-        let mut a = TcpStream::connect(("127.0.0.1", a.endpoints[0].local_port)).await?;
+        let open = |access: ServiceAccess| async move {
+            let addr = ("127.0.0.1", access.endpoints[0].local_port);
+            timeout(Duration::from_secs(3), async {
+                loop {
+                    match TcpStream::connect(addr).await {
+                        Err(err) if err.kind() == std::io::ErrorKind::ConnectionRefused => {
+                            sleep(Duration::from_millis(10)).await;
+                        }
+                        result => return result,
+                    }
+                }
+            })
+            .await?
+        };
+        let mut a = open(attach(A).await?).await?;
         a.write_all(b"A").await?;
         let (mut origin_a, _) = timeout(Duration::from_secs(3), backend_a.accept()).await??;
         assert_eq!(
@@ -522,7 +535,7 @@ mod tests {
             }
         })
         .await?;
-        let mut b = TcpStream::connect(("127.0.0.1", b.endpoints[0].local_port)).await?;
+        let mut b = open(b).await?;
         b.write_all(b"B").await?;
         let (mut origin_b, _) = timeout(Duration::from_secs(3), backend_b.accept()).await??;
         assert_eq!(
